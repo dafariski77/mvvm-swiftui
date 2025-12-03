@@ -9,9 +9,16 @@ import SwiftUI
 
 @main
 struct mvvm_swiftuiApp: App {
+    @StateObject private var router = AppRouter()
+    
     var body: some Scene {
         WindowGroup {
-            ContentView()
+            NavigationStack (path: $router.path) {
+                OnboardingView()
+                    .navigationDestination(for: AppRoute.self) { route in
+                        AppCoordinator.view(for: route)
+                    }
+            }.environmentObject(router)
         }
     }
 }
